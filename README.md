@@ -117,6 +117,19 @@ The trained model is included, so the app works straight away. In the app:
 - **Sign to Text** tab: click *Start webcam* and sign one of the 18 words, or *Open video…* and pick `data/sample_video.mp4`.
 - **Text to Sign** tab: type a sentence, press *Translate*, then *Play* to step through the signs one at a time.
 
+### Try it in a browser
+
+An optional Gradio interface lets you submit the included sample clip or a short video from your computer:
+
+```bash
+pip install -r requirements-demo.txt
+python scripts/web_demo.py
+```
+
+Open the localhost URL printed by Gradio. The demo binds to `127.0.0.1` and does not create a public share link. Uploaded videos are processed by the local Python process. Use non-sensitive clips, and keep videos at or below 900 frames. For a public hosted demo, deploy this app to an account and machine you control, review its upload and retention behavior, and explicitly configure a public URL there.
+
+The browser demo is a convenience wrapper around the same frame classifier as the desktop app; it is not a separate model or an evaluation benchmark.
+
 <p align="center"><img src="docs/images/app.png" alt="The SignNet II app recognising the sign for get and building a sentence" width="760"></p>
 
 ### Rebuilding the model
